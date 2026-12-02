@@ -140,7 +140,7 @@ Ctrls.InjectTo(obj);
 Models.InjectTo(obj);
 ​```
 
-标了 `[AutoModel]`、`[AutoCtrl]` 的不用写，收集器创建时已经注入过了。
+Ctrl 里要用 Model，字段上写 [Inject] 就行，收集器创建时已经注入过了，不用写 InjectTo。界面和自己 new 出来的普通类不会自动注入，字段上同样写 [Inject]，还要再调用 InjectTo，把这个对象上的字段填上
 
 注入只会拿到已经创建出来的对象。没写 `false` 的，启动收集之后就能注入。写了 `false` 的，启动时还不存在，这时注入会是空的。要先 `Get` 把它创建出来，再 `InjectTo`。
 
