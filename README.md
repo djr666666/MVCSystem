@@ -123,18 +123,24 @@ public class TestCtrl : CtrlBase
 
 字段或属性标 `[Inject]`，类型是某个 Model 或 Ctrl。收集完成时，Model 和 Ctrl 之间会自动注入。`TestCtrl` 上的 `testModel` 就是这样来的，不用自己 `new`。
 
-界面是 `MonoBehaviour`，不会自动注入。在用到这些字段之前写上这两句：
+界面和普通类都不会自动注入。要用 `[Inject]` 字段，就写这两句。
 
-```csharp
+界面在 `Start` 里：
+
+​```csharp
 Ctrls.InjectTo(this);
 Models.InjectTo(this);
-```
+​```
 
-普通类不是 `MonoBehaviour` 时，用 `C.Create` 创建，它会把两边都注入进去：
+普通类自己 `new` 出来之后也一样：
 
-```csharp
-var obj = C.Create<SomeClass>();
-```
+​```csharp
+var obj = new SomeClass();
+Ctrls.InjectTo(obj);
+Models.InjectTo(obj);
+​```
+
+标了 `[AutoModel]`、`[AutoCtrl]` 的不用写，收集器创建时已经注入过了。
 
 注入只会拿到已经创建出来的对象。没写 `false` 的，启动收集之后就能注入。写了 `false` 的，启动时还不存在，这时注入会是空的。要先 `Get` 把它创建出来，再 `InjectTo`。
 
